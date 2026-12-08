@@ -10,6 +10,14 @@ contador_id = 1
 
 @router.post("/", response_model=ItemResponse, status_code=status.HTTP_201_CREATED)
 def crear_item(item: ItemCreate):
+    """
+    Funcion de creacion de un item. Recibe un objeto ItemCreate y devuelve el item creado con su ID asignado.
+    args:
+        item (ItemCreate): Objeto que contiene los datos del item a crear.
+    returns:
+        dict: Diccionario que representa el item creado, incluyendo su ID.
+    """
+
     global contador_id
     nuevo_item = {"id": contador_id, **item.model_dump()}
     db_items.append(nuevo_item)
